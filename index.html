@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GroceryList — Danh sách mua sắm</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-emoji">🛒</span> <span>GroceryList</span></div>
+    <div class="topbar-stats" id="topbarStats"></div>
+  </header>
+
+  <div class="progress-card">
+    <div class="progress-head">
+      <span>Tiến độ mua sắm</span>
+      <span id="progressPercent">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div class="view-tabs">
+    <button class="tab active" data-view="list">📋 Danh sách</button>
+    <button class="tab" data-view="add">➕ Thêm món</button>
+  </div>
+
+  <main class="content">
+    <!-- List view -->
+    <section class="view active" id="view-list">
+      <div class="toolbar">
+        <select id="filterCategory"><option value="">Tất cả danh mục</option></select>
+        <button class="btn-ghost" id="btnClearChecked">🧹 Xóa đã mua</button>
+        <button class="btn-ghost" id="btnReset">↺ Reset</button>
+      </div>
+      <div id="itemsList"></div>
+    </section>
+
+    <!-- Add view -->
+    <section class="view" id="view-add">
+      <div class="card">
+        <h2>➕ Thêm món mới</h2>
+        <form id="addForm">
+          <label>Tên món
+            <input id="fName" type="text" placeholder="VD: Cà rốt" required maxlength="80">
+          </label>
+          <div class="form-row">
+            <label>Số lượng
+              <input id="fQty" type="number" min="1" value="1">
+            </label>
+            <label>Đơn vị
+              <input id="fUnit" type="text" placeholder="cái" maxlength="20">
+            </label>
+          </div>
+          <label>Danh mục
+            <select id="fCategory"></select>
+          </label>
+          <button class="btn-primary" type="submit">Thêm vào danh sách</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">GroceryList · Danh sách mua sắm — lưu trên máy bạn</footer>
+</div>
+<div class="toast" id="toast"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "grocery-list",
+  "version": "1.0.0",
+  "description": "GroceryList — shopping list with categories, check-off and progress (0-dep vanilla JS)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "author": "user",
+  "license": "MIT",
+  "keywords": ["grocery", "list", "shopping", "vanilla"]
+}
